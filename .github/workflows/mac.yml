@@ -23,6 +23,7 @@ jobs:
       - name: Build with the same installer people use
         run: |
           ./install.sh --build --no-open --to "$PWD/dist" 2>&1 | tee build.log || { echo "::error::$(grep -v '^#' build.log | grep -E 'error|did not|failed|Error' | head -8 | tr '\n' ' ')"; exit 1; }
+          [ -x "dist/Fractal Flight.app/Contents/Resources/audio-tap" ] || { echo "::error::Listener: $(grep 'error:' build.log | head -6 | tr '\n' ' ')"; exit 1; }
       - name: Give the test machine an output device and a tune
         continue-on-error: true
         run: |

@@ -46,7 +46,7 @@ build() {
   say "Building the sound listener..."
   local target=arm64; [ "$ARCH" = x64 ] && target=x86_64
   local R="$APP/Contents/Resources" P="$APP/Contents/Info.plist"
-  xcrun swiftc -O -swift-version 5 -target "$target-apple-macos13.0" "$src/desktop/audio-tap.swift" -o "$R/audio-tap"
+  xcrun swiftc -O -swift-version 5 -target "$target-apple-macos13.0" "$src/desktop/audio-tap.swift" -o "$R/audio-tap" || { rm -f "$R/audio-tap"; say "error: the sound listener did not build. The game will use the slower built-in route, which also asks for screen recording. Please report the lines above."; }
 
   rm -f "$R/default_app.asar"; mkdir -p "$R/app/desktop"
   cp "$src/index.html" "$src/package.json" "$R/app/"; cp "$src/desktop/main.js" "$src/desktop/preload.js" "$src/desktop/check.js" "$R/app/desktop/"
