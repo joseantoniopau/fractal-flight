@@ -1,0 +1,67 @@
+name: Mac app
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'desktop/**', 'install.sh', 'package.json', '.github/workflows/mac.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: mac, cancel-in-progress: true }
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: arm64, os: macos-15 }
+          - { arch: x64, os: macos-15-intel }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with the same installer people use
+        run: ./install.sh --build --no-open --to "$PWD/dist"
+      - name: Give the test machine an output device and a tune
+        continue-on-error: true
+        run: |
+          brew install --quiet blackhole-2ch switchaudio-osx
+          sudo killall coreaudiod || true; sleep 5
+          SwitchAudioSource -a -t output || true
+          SwitchAudioSource -t output -s "BlackHole 2ch" || true
+          python3 - <<'PY'
+          import wave, math, array
+          a = array.array('h')
+          for n in range(44100 * 120):
+              t = n / 44100; b = (t * 124 / 60) % 1
+              v = int(20000 * (.8 * math.exp(-b * 9) * math.sin(6.283 * 55 * b * 60 / 124) + .1 * math.sin(6.283 * 220 * t)))
+              a.extend((v, v))
+          w = wave.open('tune.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(44100); w.writeframes(a.tobytes()); w.close()
+          PY
+      - name: Run the real app and listen
+        continue-on-error: true
+        run: |
+          mkdir -p check
+          now=$(date +%s)
+          for db in "/Library/Application Support/com.apple.TCC/TCC.db" "$HOME/Library/Application Support/com.apple.TCC/TCC.db"; do
+            for s in kTCCServiceAudioCapture kTCCServiceMicrophone; do
+              sudo sqlite3 "$db" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,flags,last_modified,indirect_object_identifier) VALUES ('$s','com.joseantoniopau.fractalflight',0,2,4,1,0,$now,'UNUSED');" || true
+            done
+          done
+          afplay tune.wav & 
+          open -n --stdout "$PWD/check/log.txt" --stderr "$PWD/check/err.txt" --env FLIGHT_CHECK="$PWD/check" --env FLIGHT_CHECK_SECONDS=60 --env FLIGHT_LOG=1 "dist/Fractal Flight.app"
+          for i in $(seq 1 100); do [ -f check/report.json ] && break; sleep 1; done
+          kill %1 || true
+          cat check/report.json; echo; tail -40 check/log.txt; tail -20 check/err.txt
+      - name: Pack
+        run: |
+          cd dist; f="Fractal-Flight-mac-${{ matrix.arch }}.zip"
+          ditto -c -k --keepParent "Fractal Flight.app" "$f"; shasum -a 256 "$f" > "$f.sha256"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: check-${{ matrix.arch }}, path: check }
+      - name: Attach to the release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          v="v$(plutil -extract version raw -o - package.json)"
+          gh release view "$v" >/dev/null 2>&1 || gh release create "$v" --target main --title "Fractal Flight ${v#v}" --notes "Mac app. Install with the one-line command in the README." || true
+          gh release upload "$v" dist/*.zip dist/*.sha256 --clobber
