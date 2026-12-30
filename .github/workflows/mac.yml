@@ -17,10 +17,12 @@ jobs:
           - { arch: x64, os: macos-15-intel }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    defaults: { run: { shell: 'bash -eo pipefail {0}' } }
     steps:
       - uses: actions/checkout@v4
       - name: Build with the same installer people use
-        run: ./install.sh --build --no-open --to "$PWD/dist"
+        run: |
+          ./install.sh --build --no-open --to "$PWD/dist" 2>&1 | tee build.log || { echo "::error::$(grep -v '^#' build.log | grep -E 'error|did not|failed|Error' | head -8 | tr '\n' ' ')"; exit 1; }
       - name: Give the test machine an output device and a tune
         continue-on-error: true
         run: |
@@ -51,6 +53,9 @@ jobs:
           open -n --stdout "$PWD/check/log.txt" --stderr "$PWD/check/err.txt" --env FLIGHT_CHECK="$PWD/check" --env FLIGHT_CHECK_SECONDS=60 --env FLIGHT_LOG=1 "dist/Fractal Flight.app"
           for i in $(seq 1 100); do [ -f check/report.json ] && break; sleep 1; done
           kill %1 || true
+          echo "::notice title=App report ${{ matrix.arch }}::$(tr -d '\n' < check/report.json)"
+          echo "::notice title=Listener log ${{ matrix.arch }}::$(grep '^tap' check/log.txt | head -20 | tr '\n' ' ')"
+          echo "::notice title=App errors ${{ matrix.arch }}::$(tail -c 700 check/err.txt | tr '\n' ' ')"
           cat check/report.json; echo; tail -40 check/log.txt; tail -20 check/err.txt
       - name: Pack
         run: |
@@ -58,9 +63,12 @@ jobs:
           ditto -c -k --keepParent "Fractal Flight.app" "$f"; shasum -a 256 "$f" > "$f.sha256"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: check-${{ matrix.arch }}, path: check }
+        with:
+          name: check-${{ matrix.arch }}
+          path: check
       - name: Attach to the release
-        env: { GH_TOKEN: "${{ github.token }}" }
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           v="v$(plutil -extract version raw -o - package.json)"
           gh release view "$v" >/dev/null 2>&1 || gh release create "$v" --target main --title "Fractal Flight ${v#v}" --notes "Mac app. Install with the one-line command in the README." || true
