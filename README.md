@@ -39,6 +39,8 @@ If it runs slowly, open **More** and set Detail to Save battery.
 ## What is inside
 
 - **13 kinds of world:** temples, caverns, crystals, foam, reefs, living flesh, light cathedrals, gothic crypts, galaxies, fractal forests, open skies, mountains and hyperbolic chambers.
+- **Never the same twice:** the game remembers the shape, pattern and colors of the last 500 worlds you saw, across launches, and steers away from them.
+- **Gradual change:** each new world is a relative of the last, with the same symmetry and nearby colors. When two share a structure, the geometry itself reshapes from one into the other.
 - **Ray tracing:** worlds are traced on your graphics card, with soft shadows, bounce light, reflections and lamps that cast shadows.
 - **Air:** volumetric clouds, mist, smoke, god rays and nebulae.
 - **Surfaces:** carved relief from 18 known geometries (asanoha, honeycomb, sunflower, golden spiral and more), PBR textures, sky-captured lighting and filmic color grades.
@@ -54,7 +56,7 @@ Each world composes its own music from its geometry. You can also choose Ambient
 Play anything: Spotify, rekordbox, Apple Music, a video. The app hears your Mac's output directly, with no screen sharing, microphone or virtual sound card.
 
 - The beat, energy, brightness and key shape the world, and drops and new sections bring new worlds.
-- Spotify and Apple Music also tell the game which song is on, so each song keeps its own family of worlds.
+- Spotify and Apple Music also tell the game when the song changes, so a new world grows from the new song.
 - In **More** you can listen to everything, only Spotify, or only rekordbox.
 - If the music stops, a built-in style takes over until you press play.
 
