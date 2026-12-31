@@ -5,16 +5,18 @@
 # Options:  --build     build it on this Mac even if a ready-made copy exists (needs Apple's command line tools)
 #           --to DIR    put the app in DIR instead of Applications
 #           --no-open   do not start it afterwards
+#           --arch A    build for arm64 (Apple silicon) or x64 (Intel) instead of this Mac's own kind
 set -euo pipefail
 REPO=joseantoniopau/fractal-flight
-BUILD=0; OPEN=1; DEST=/Applications
-while [ $# -gt 0 ]; do case "$1" in --build) BUILD=1;; --no-open) OPEN=0;; --to) mkdir -p "$2"; DEST=$(cd "$2" && pwd); shift;; *) echo "Unknown option: $1"; exit 2;; esac; shift; done
+BUILD=0; OPEN=1; DEST=/Applications; WANT=
+while [ $# -gt 0 ]; do case "$1" in --build) BUILD=1;; --no-open) OPEN=0;; --arch) WANT="$2"; shift;; --to) mkdir -p "$2"; DEST=$(cd "$2" && pwd); shift;; *) echo "Unknown option: $1"; exit 2;; esac; shift; done
 say() { printf '%s\n' "$*"; }
 die() { printf '%s\n' "$*" >&2; exit 1; }
 
 [ "$(uname)" = Darwin ] || die "This installer is for macOS."
 [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 13 ] || die "Fractal Flight needs macOS 13 or later, and 14.2 or later to hear your music directly."
 case "$(uname -m)" in arm64) ARCH=arm64;; *) if [ "$(sysctl -n sysctl.proc_translated 2>/dev/null || echo 0)" = 1 ]; then ARCH=arm64; else ARCH=x64; fi;; esac
+[ -z "$WANT" ] || ARCH="$WANT"
 [ -w "$DEST" ] || { DEST="$HOME/Applications"; mkdir -p "$DEST"; }
 
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT

@@ -13,8 +13,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { arch: arm64, os: macos-26 }
+          # both are built on Intel machines, which are easier to get; only the Intel app can also be run and tested there
           - { arch: x64, os: macos-26-intel }
+          - { arch: arm64, os: macos-26-intel }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     defaults: { run: { shell: 'bash -eo pipefail {0}' } }
@@ -22,9 +23,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build with the same installer people use
         run: |
-          ./install.sh --build --no-open --to "$PWD/dist" 2>&1 | tee build.log || { echo "::error::$(grep -v '^#' build.log | grep -E 'error|did not|failed|Error' | head -8 | tr '\n' ' ')"; exit 1; }
+          ./install.sh --build --no-open --arch ${{ matrix.arch }} --to "$PWD/dist" 2>&1 | tee build.log || { echo "::error::$(grep -v '^#' build.log | grep -E 'error|did not|failed|Error' | head -8 | tr '\n' ' ')"; exit 1; }
           [ -x "dist/Fractal Flight.app/Contents/Resources/audio-tap" ] || { echo "::error::Listener: $(grep 'error:' build.log | head -6 | tr '\n' ' ')"; exit 1; }
       - name: Give the test machine an output device and a tune
+        if: matrix.arch == 'x64'
         continue-on-error: true
         run: |
           brew install --quiet blackhole-2ch switchaudio-osx
@@ -41,6 +43,7 @@ jobs:
           w = wave.open('tune.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(44100); w.writeframes(a.tobytes()); w.close()
           PY
       - name: Run the real app and listen
+        if: matrix.arch == 'x64'
         continue-on-error: true
         run: |
           mkdir -p check

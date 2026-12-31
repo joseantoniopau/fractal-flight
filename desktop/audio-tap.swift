@@ -193,7 +193,7 @@ for (note, app) in [("com.spotify.client.PlaybackStateChanged", "Spotify"), ("co
     }
 }
 
-tend()
+if #available(macOS 14.2, *) { tend() }
 Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in if #available(macOS 14.2, *) { tend() } }
 FileHandle.standardInput.readabilityHandler = { h in
     if h.availableData.isEmpty { DispatchQueue.main.async { tap.close(); exit(0) } }
