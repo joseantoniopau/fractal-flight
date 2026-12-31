@@ -49,10 +49,12 @@ If it runs slowly, open **More** and set Detail to Save battery.
 - **Never the same twice:** the game remembers the shape, pattern and colors of the last 500 worlds you saw, across launches, and steers away from them.
 - **Gradual change:** each new world is a relative of the last, with the same symmetry and nearby colors. When two share a structure, the geometry itself reshapes from one into the other.
 - **Closer and closer, never through:** as you near a shape it grows and opens into finer and finer structure, like a deep fractal zoom. You never come out of the far side. Through the opening you see the next world already waiting, and it widens until it is all around you. Your heading is never changed.
-- **Smooth passage:** inside the matter of a world, a way always opens along the line you are flying, with fractal halls in its walls. Your pace eases gently in tight places, and the light stays even.
+- **Walls open too:** pillars, cliffs, floors and hills follow the same rule. Fly at one and it blooms into finer and finer structure, a doorway opens, and the next world is inside. Turn away at any time and you fly on.
+- **True scale:** giants so far off that they fade into the sky, with tiny lit windows at night, and flocks of birds wheeling around great shapes. When a vast space opens in front of you, the haze lifts.
+- **Builds and drops:** when the bass falls away the world holds its breath. When it returns, shapes crack open, the haze clears, and whatever you are nearing opens into its world.
 - **Live patterns:** four short Seedance clips are raw matter only and are never shown. Each world folds them into its own symmetry and uses the result to carve, light and color its geometry, moving with the music and your speed.
 - **Color:** palettes are picked and blended in Oklab. Neighboring hues carry the frame with one accent, the music's energy sets saturation and lightness, its mood sets warm or cool, and the strongest colors are kept for breakthroughs.
-- **Ray tracing:** worlds are traced on your graphics card, with soft shadows, bounce light, reflections and lamps that cast shadows.
+- **Ray tracing:** worlds are traced on your graphics card, with soft shadows, reflections and lamps that cast shadows. Objects and the flyer shade the world, and the world shades them. Light bounces and picks up color from walls, and sunlight through stained glass colors the stone.
 - **Air:** volumetric clouds, mist, smoke, god rays and nebulae.
 - **Surfaces:** carved relief from 18 known geometries (asanoha, honeycomb, sunflower, golden spiral and more), PBR textures, sky-captured lighting and filmic color grades.
 - **Terrain:** heightmaps worn down by simulated rain.
