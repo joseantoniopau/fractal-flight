@@ -50,12 +50,14 @@ If it runs slowly, open **More** and set Detail to Save battery.
 - **Weather and hours:** rain, snow, thunderstorms, first light, sunsets and moonlight, all of them occasional.
 - **Never the same twice:** the game remembers the shape, pattern and colors of the last 500 worlds you saw, across launches, and steers away from them.
 - **Gradual change:** each new world is a relative of the last, with the same symmetry and nearby colors. When two share a structure, the geometry itself reshapes from one into the other.
-- **Closer and closer, never through:** as you near a shape it grows and opens into finer and finer structure, like a deep fractal zoom. You never come out of the far side. Through the opening you see the next world already waiting, and it widens until it is all around you. Your heading is never changed.
-- **Walls open too:** pillars, cliffs, floors and hills follow the same rule. Fly at one and it blooms into finer and finer structure, a doorway opens, and the next world is inside. Turn away at any time and you fly on.
+- **Endless dives:** fly at any shape and it turns solid where it stands, then opens into its world's own fractal, repeating inside itself for ever. Foam becomes bubbles within bubbles, galaxies become globes made of globes, cathedrals become arches within arches. There is no braking, no portal and no bottom. After half a minute or so the structure thins to a glowing frame and the next world is standing behind it.
+- **Walls too:** pillars, cliffs, floors and hills do the same.
 - **True scale:** giants so far off that they fade into the sky, with tiny lit windows at night, and flocks of birds wheeling around great shapes. When a vast space opens in front of you, the haze lifts.
 - **Builds and drops:** when the bass falls away the world holds its breath. When it returns, shapes crack open, the haze clears, and whatever you are nearing opens into its world.
+- **A real camera:** 35 mm in flight, 50 when something is worth a look, or pick 17 to 135 mm under **More > Lens**. **Study the shape ahead** circles it at 85 mm. Shortcuts: **C** changes lens, **O** circles, **9** starts a dive.
+- **Light in the air:** sun shafts and lamplight fill the haze, and whatever stands in the way cuts a shadow through it. See [docs/rendering.md](docs/rendering.md) for what is and is not simulated.
 - **Clean surfaces:** each surface is one material. Its shape is shown by light and shadow, never by stains, and no film or picture is painted on anything.
-- **Color:** palettes are picked and blended in Oklab. Neighboring hues carry the frame with one accent, the music's energy sets saturation and lightness, its mood sets warm or cool, and the strongest colors are kept for breakthroughs.
+- **Color:** palettes are built in Oklab around formal harmonies: complements, split complements, triads and close neighbors. Warm light throws cool shade, and cool light warm shade. The music sets how strong and how warm it all is.
 - **Ray tracing:** worlds are traced on your graphics card, with soft shadows, reflections and lamps that cast shadows. Objects and the flyer shade the world, and the world shades them. Light bounces and picks up color from walls, and sunlight through stained glass colors the stone.
 - **Air:** volumetric clouds, mist, smoke, god rays and nebulae.
 - **Surfaces:** carved relief from 18 known geometries (asanoha, honeycomb, sunflower, golden spiral and more), PBR textures, sky-captured lighting and filmic color grades.
