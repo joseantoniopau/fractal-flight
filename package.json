@@ -1,7 +1,7 @@
 {
   "name": "fractal-flight",
   "productName": "Fractal Flight",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "description": "A psychedelic flight through breathing fractal worlds that grow from the music your computer is playing",
   "main": "desktop/main.js",
   "private": true,

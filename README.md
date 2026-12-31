@@ -28,7 +28,7 @@ The app has its own window and draws on your graphics card. Inside it uses Elect
 | Shrink into an object and find the world inside it | Hold Z, or spread two fingers |
 | Grow until your world becomes an object in a larger one | Hold X, or pinch |
 | New world / go back | N / B |
-| Go straight to a rare place | 2 pillars of faces, 3 floating faces, 4 the world of eyes, 5 redwoods, 6 wildflowers, 7 electric whales |
+| Go straight to a rare place | 2 pillars of faces, 3 floating faces, 4 the world of eyes, 5 redwoods, 6 wildflowers, 7 electric whales, 8 the neural world |
 | Breakthrough | Hold boost for about 15 seconds, or keep shrinking (or growing) three worlds in a row |
 | The full five-stage journey | J |
 | Full screen | Control Command F |
@@ -42,7 +42,9 @@ If it runs slowly, open **More** and set Detail to Save battery.
 - **13 kinds of world:** temples, caverns, crystals, foam, reefs, living flesh, light cathedrals, gothic crypts, galaxies, fractal forests, open skies, mountains and hyperbolic chambers.
 - **Rare finds:** an endless colonnade of living faces, a vigil of realistic eyes that each blink and look around for themselves, redwoods (now and then in copper, ice or living light), fields of wildflowers and pods of electric whales.
 - **Living foliage:** grass, flowers and falling leaves are separate pieces on the graphics card. Each bends to the wind, the bass and your wake.
-- **Real matter:** stone, bark, marble, copper and glass with worn edges, dirt in the crevices and grain that sharpens as you come close. Each world draws its own rule for where its materials go: strata, veins, facets, recesses, the fractal's own structure, or a single pure stone.
+- **A clean finish:** polished stone, crystal, glass and metal with crisp edges and true reflections. Only bark, grass and rock keep a natural grain. Fractals are built from clean angles, so they stand as halls and towers instead of crumbling into gravel.
+- **The neural world:** a geometric lattice of neurons. Signals run along each axon, fire the cell and travel on to the next, slow and fast, in order and in time with your music. In some other worlds the carved lines and lamps carry the same signals.
+- **Always a light:** every world has a glow, a sun, windows or lamps to fly toward.
 - **Four realistic flyers:** an eagle-winged human with three rows of feathers, a wet-skinned dolphin, a manta ray with true shoulder markings, and a glass orb with living plasma inside.
 - **Light that keeps time:** glowing objects pulse with the beat, bar and bass of your music. Daylight stays steady, and in bright scenes objects stay unlit.
 - **Weather and hours:** rain, snow, thunderstorms, first light, sunsets and moonlight, all of them occasional.
