@@ -42,7 +42,8 @@ If it runs slowly, open **More** and set Detail to Save battery.
 - **13 kinds of world:** temples, caverns, crystals, foam, reefs, living flesh, light cathedrals, gothic crypts, galaxies, fractal forests, open skies, mountains and hyperbolic chambers.
 - **Rare finds:** an endless colonnade of living faces, a vigil of realistic eyes that each blink and look around for themselves, redwoods (now and then in copper, ice or living light), fields of wildflowers and pods of electric whales.
 - **Living foliage:** grass, flowers and falling leaves are separate pieces on the graphics card. Each bends to the wind, the bass and your wake.
-- **Real matter:** stone, bark, marble, copper and glass with worn edges, dirt in the crevices and grain that sharpens as you come close.
+- **Real matter:** stone, bark, marble, copper and glass with worn edges, dirt in the crevices and grain that sharpens as you come close. Each world draws its own rule for where its materials go: strata, veins, facets, recesses, the fractal's own structure, or a single pure stone.
+- **Four realistic flyers:** an eagle-winged human with three rows of feathers, a wet-skinned dolphin, a manta ray with true shoulder markings, and a glass orb with living plasma inside.
 - **Light that keeps time:** glowing objects pulse with the beat, bar and bass of your music. Daylight stays steady, and in bright scenes objects stay unlit.
 - **Weather and hours:** rain, snow, thunderstorms, first light, sunsets and moonlight, all of them occasional.
 - **Never the same twice:** the game remembers the shape, pattern and colors of the last 500 worlds you saw, across launches, and steers away from them.
