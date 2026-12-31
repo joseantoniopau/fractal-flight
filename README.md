@@ -49,6 +49,7 @@ If it runs slowly, open **More** and set Detail to Save battery.
 - **Never the same twice:** the game remembers the shape, pattern and colors of the last 500 worlds you saw, across launches, and steers away from them.
 - **Gradual change:** each new world is a relative of the last, with the same symmetry and nearby colors. When two share a structure, the geometry itself reshapes from one into the other.
 - **Fractal all the way in:** fly into any shape and it opens into square, cross or eight-sided tunnels, each holding tunnels a third the size. The shape keeps growing around you and slowly becomes the next world, with no portal and no cut. Your heading is never changed.
+- **Smooth passage:** a way through always opens along the line you are flying, with clear space around you, so walls never rush past or cut into view. Your pace eases gently in tight places, and the light stays even from outside to inside.
 - **Live patterns:** four short Seedance clips are raw matter only and are never shown. Each world folds them into its own symmetry and uses the result to carve, light and color its geometry, moving with the music and your speed.
 - **Color:** palettes are picked and blended in Oklab. Neighboring hues carry the frame with one accent, the music's energy sets saturation and lightness, its mood sets warm or cool, and the strongest colors are kept for breakthroughs.
 - **Ray tracing:** worlds are traced on your graphics card, with soft shadows, bounce light, reflections and lamps that cast shadows.
