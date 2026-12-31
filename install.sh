@@ -49,7 +49,7 @@ build() {
   xcrun swiftc -O -swift-version 5 -target "$target-apple-macos13.0" "$src/desktop/audio-tap.swift" -o "$R/audio-tap" || { rm -f "$R/audio-tap"; say "error: the sound listener did not build. The game will use the slower built-in route, which also asks for screen recording. Please report the lines above."; }
 
   rm -f "$R/default_app.asar"; mkdir -p "$R/app/desktop"
-  cp "$src/index.html" "$src/package.json" "$R/app/"; cp "$src/desktop/main.js" "$src/desktop/preload.js" "$src/desktop/check.js" "$R/app/desktop/"
+  cp "$src/index.html" "$src/package.json" "$R/app/"; cp -R "$src/art" "$R/app/art"; cp "$src/desktop/main.js" "$src/desktop/preload.js" "$src/desktop/check.js" "$R/app/desktop/"
   cp "$src/desktop/icon.icns" "$R/electron.icns"
   mv "$APP/Contents/MacOS/Electron" "$APP/Contents/MacOS/Fractal Flight"
   put() { plutil -replace "$1" -string "$2" "$P"; }

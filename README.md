@@ -41,6 +41,9 @@ If it runs slowly, open **More** and set Detail to Save battery.
 - **13 kinds of world:** temples, caverns, crystals, foam, reefs, living flesh, light cathedrals, gothic crypts, galaxies, fractal forests, open skies, mountains and hyperbolic chambers.
 - **Never the same twice:** the game remembers the shape, pattern and colors of the last 500 worlds you saw, across launches, and steers away from them.
 - **Gradual change:** each new world is a relative of the last, with the same symmetry and nearby colors. When two share a structure, the geometry itself reshapes from one into the other.
+- **Endless closeness:** nothing breaks or blocks you. As you near a surface it opens into rooms, their walls open into smaller rooms, and you shrink with them. Your heading is never changed.
+- **Live patterns:** four short Seedance clips are raw matter only and are never shown. Each world folds them into its own symmetry and uses the result to carve, light and color its geometry, moving with the music and your speed.
+- **Color:** palettes are picked and blended in Oklab. Neighboring hues carry the frame with one accent, the music's energy sets saturation and lightness, its mood sets warm or cool, and the strongest colors are kept for breakthroughs.
 - **Ray tracing:** worlds are traced on your graphics card, with soft shadows, bounce light, reflections and lamps that cast shadows.
 - **Air:** volumetric clouds, mist, smoke, god rays and nebulae.
 - **Surfaces:** carved relief from 18 known geometries (asanoha, honeycomb, sunflower, golden spiral and more), PBR textures, sky-captured lighting and filmic color grades.

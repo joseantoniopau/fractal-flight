@@ -2,7 +2,7 @@ name: Mac app
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'desktop/**', 'install.sh', 'package.json', '.github/workflows/mac.yml']
+    paths: ['index.html', 'desktop/**', 'art/**', 'install.sh', 'package.json', '.github/workflows/mac.yml']
   workflow_dispatch:
 permissions:
   contents: write

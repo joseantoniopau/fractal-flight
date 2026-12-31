@@ -93,8 +93,9 @@ function menu () {
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus() } })
 app.whenReady().then(() => {
   protocol.handle('flight', q => {
-    // the game is one file; nothing else on disk is reachable
-    return new URL(q.url).pathname === '/index.html' ? net.fetch(pathToFileURL(path.join(root, 'index.html')).href) : new Response('', { status: 404 })
+    // the game is one file and its pattern clips; nothing else on disk is reachable
+    const p = new URL(q.url).pathname
+    return /^\/(index\.html|art\/[\w-]+\.(mp4|json))$/.test(p) ? net.fetch(pathToFileURL(path.join(root, p)).href) : new Response('', { status: 404 })
   })
   const ses = session.defaultSession, fine = ['media', 'display-capture', 'fullscreen', 'screen-wake-lock', 'clipboard-sanitized-write', 'pointerLock']
   ses.setPermissionRequestHandler(async (wc, what, cb, d) => {
