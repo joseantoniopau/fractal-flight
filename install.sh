@@ -5,11 +5,12 @@
 # Options:  --build     build it on this Mac even if a ready-made copy exists (needs Apple's command line tools)
 #           --to DIR    put the app in DIR instead of Applications
 #           --no-open   do not start it afterwards
+#           --no-icon   do not put an icon on the desktop
 #           --arch A    build for arm64 (Apple silicon) or x64 (Intel) instead of this Mac's own kind
 set -euo pipefail
 REPO=joseantoniopau/fractal-flight
-BUILD=0; OPEN=1; DEST=/Applications; WANT=
-while [ $# -gt 0 ]; do case "$1" in --build) BUILD=1;; --no-open) OPEN=0;; --arch) WANT="$2"; shift;; --to) mkdir -p "$2"; DEST=$(cd "$2" && pwd); shift;; *) echo "Unknown option: $1"; exit 2;; esac; shift; done
+BUILD=0; OPEN=1; ICON=1; DEST=/Applications; WANT=
+while [ $# -gt 0 ]; do case "$1" in --build) BUILD=1;; --no-open) OPEN=0;; --no-icon) ICON=0;; --arch) WANT="$2"; shift;; --to) mkdir -p "$2"; DEST=$(cd "$2" && pwd); shift;; *) echo "Unknown option: $1"; exit 2;; esac; shift; done
 say() { printf '%s\n' "$*"; }
 die() { printf '%s\n' "$*" >&2; exit 1; }
 
@@ -67,5 +68,13 @@ build() {
 if [ "$BUILD" = 1 ] || ! ready_made; then build; fi
 osascript -e 'tell application id "com.joseantoniopau.fractalflight" to quit' >/dev/null 2>&1 || true
 rm -rf "$DEST/Fractal Flight.app"; ditto "$APP" "$DEST/Fractal Flight.app"
-say "Installed in $DEST."
+touch "$DEST/Fractal Flight.app"   # so the Finder picks up a new icon
+say "Installed version $(plutil -extract CFBundleShortVersionString raw -o - "$DEST/Fractal Flight.app/Contents/Info.plist") in $DEST."
+# an icon on the desktop. Only a link of our own is ever replaced
+LINK="$HOME/Desktop/Fractal Flight"
+if [ "$ICON" = 1 ]; then
+  if [ -e "$LINK" ] && [ ! -L "$LINK" ]; then say "There is already something called Fractal Flight on your desktop, so it was left alone."
+  elif ln -sfn "$DEST/Fractal Flight.app" "$LINK" 2>/dev/null; then say "There is an icon on your desktop. Double-click it to fly."
+  else say "Your Mac did not let this window add a desktop icon. Drag Fractal Flight from $DEST to your Dock instead."; fi
+fi
 if [ "$OPEN" = 1 ]; then open "$DEST/Fractal Flight.app"; say "The first time, your Mac asks to let it hear system audio. Choose Allow, then play something."; fi

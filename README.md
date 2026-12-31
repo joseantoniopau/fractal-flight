@@ -10,12 +10,12 @@ Paste this into Terminal:
 curl -fsSL https://raw.githubusercontent.com/joseantoniopau/fractal-flight/main/install.sh | bash
 ```
 
-It puts **Fractal Flight** in Applications and starts it. Run the same line again to update.
+It puts **Fractal Flight** in Applications, adds an icon to your desktop and starts it. (Add `-s -- --no-icon` after `bash` to skip the icon.) Run the same line again to update.
 
 - **To build it yourself,** clone this repo and run `./install.sh --build`. That needs Apple's command line tools (`xcode-select --install`) and nothing else.
 - **Needs** macOS 13 or later, and 14.2 or later to hear your music directly.
 - **The first time,** your Mac asks to let the game hear system audio. Choose Allow. The app is not signed with a paid Apple certificate, so your Mac may ask again after an update.
-- **To remove it,** drag it from Applications to the Bin.
+- **To remove it,** drag it from Applications to the Bin, along with the icon on your desktop.
 
 The app has its own window and draws on your graphics card. Inside it uses Electron, the same engine as the Spotify and Discord apps, so no browser needs to be open.
 
@@ -54,7 +54,7 @@ If it runs slowly, open **More** and set Detail to Save battery.
 - **Walls open too:** pillars, cliffs, floors and hills follow the same rule. Fly at one and it blooms into finer and finer structure, a doorway opens, and the next world is inside. Turn away at any time and you fly on.
 - **True scale:** giants so far off that they fade into the sky, with tiny lit windows at night, and flocks of birds wheeling around great shapes. When a vast space opens in front of you, the haze lifts.
 - **Builds and drops:** when the bass falls away the world holds its breath. When it returns, shapes crack open, the haze clears, and whatever you are nearing opens into its world.
-- **Live patterns:** four short Seedance clips are raw matter only and are never shown. Each world folds them into its own symmetry and uses the result to carve, light and color its geometry, moving with the music and your speed.
+- **Clean surfaces:** each surface is one material. Its shape is shown by light and shadow, never by stains, and no film or picture is painted on anything.
 - **Color:** palettes are picked and blended in Oklab. Neighboring hues carry the frame with one accent, the music's energy sets saturation and lightness, its mood sets warm or cool, and the strongest colors are kept for breakthroughs.
 - **Ray tracing:** worlds are traced on your graphics card, with soft shadows, reflections and lamps that cast shadows. Objects and the flyer shade the world, and the world shades them. Light bounces and picks up color from walls, and sunlight through stained glass colors the stone.
 - **Air:** volumetric clouds, mist, smoke, god rays and nebulae.
