@@ -8,6 +8,7 @@ One WebGL 2 page, no engine and no downloaded models. Every solid is a signed di
 |---|---|---|
 | Geometry | Signed distance fields, sphere tracing, smooth unions, repeated folding, triply periodic minimal surfaces (gyroid, Schwarz P), {7,3} hyperbolic tiling, Apollonian-style foam, heightfield terrain with erosion | Every world |
 | Endless dives | Up to twelve scales of one repeating cell, each stored relative to the camera in double precision, so depth has no limit | Flying into any shape or wall |
+| Entering and changing | One scene, one pass. The structure is cut into the world's own distance field, and the world grows about your eye, which changes nothing you can see except size. Surfaces recede or return by moving the level of the field. The picture's memory is carried through every change and the new image is fed into it slowly | Every entry and every change of world |
 | Level of detail | Structure finer than a few pixels fades out; scales that cannot matter are skipped; low-resolution depth pre-pass to jump empty space | Everywhere |
 | Color | Palettes built in Oklab. Dives use a formal harmony (complement, split complement, triad, near-analogous) in 60/30/10 shares. Light and shade are opposites in temperature | Every world and dive |
 | Materials | GGX highlights, Fresnel (Schlick), metals and dielectrics, thin film, clear coat, brushed grain, translucency with Beer-Lambert absorption, three-band dispersion | Per world: marble, bronze, glass, wax, pearl, wood, crystal |
